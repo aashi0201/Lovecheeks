@@ -1,0 +1,349 @@
+.landing {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Ambient Background ─────────────────────────────────── */
+.landing__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--gradient-hero);
+  overflow: hidden;
+}
+
+.landing__bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  animation: float 8s ease-in-out infinite;
+}
+
+.landing__bg-orb--1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-primary);
+  top: -10%;
+  right: -5%;
+  animation-delay: 0s;
+}
+
+.landing__bg-orb--2 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-secondary);
+  bottom: -15%;
+  left: -10%;
+  animation-delay: 2s;
+}
+
+.landing__bg-orb--3 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-hover);
+  top: 40%;
+  left: 30%;
+  animation-delay: 4s;
+  opacity: 0.2;
+}
+
+/* ─── Navigation ─────────────────────────────────────────── */
+.landing__nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.landing__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.landing__logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-glow);
+}
+
+.landing__logo-text {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing__nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* ─── Hero Section ───────────────────────────────────────── */
+.landing__hero {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.landing__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-hover);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-8);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.landing__badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  animation: vibe-pulse 2s ease-in-out infinite;
+}
+
+.landing__title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  animation: fadeIn 0.8s ease-out 0.1s both;
+}
+
+.landing__title-accent {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing__subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-bottom: var(--space-10);
+  line-height: 1.7;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.landing__cta {
+  display: flex;
+  gap: var(--space-4);
+  animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+/* ─── Features Section ───────────────────────────────────── */
+.landing__features {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-8);
+}
+
+.landing__section-label {
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-4);
+}
+
+.landing__section-title {
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-12);
+}
+
+.landing__features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+
+.landing__feature-card {
+  padding: var(--space-8);
+  animation: fadeIn 0.6s ease-out both;
+}
+
+.landing__feature-card:nth-child(2) { animation-delay: 0.1s; }
+.landing__feature-card:nth-child(3) { animation-delay: 0.2s; }
+
+.landing__feature-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: var(--space-5);
+}
+
+.landing__feature-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.landing__feature-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── Vibe Showcase ──────────────────────────────────────── */
+.landing__vibes {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-8);
+}
+
+.landing__vibes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+.landing__vibe-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 1px solid transparent;
+}
+
+.landing__vibe-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.landing__vibe-card--midnight {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.9));
+  border-color: rgba(129, 140, 248, 0.2);
+}
+.landing__vibe-card--midnight:hover { border-color: rgba(129, 140, 248, 0.5); box-shadow: 0 0 30px rgba(129, 140, 248, 0.15); }
+
+.landing__vibe-card--sunset {
+  background: linear-gradient(145deg, rgba(59, 30, 42, 0.6), rgba(26, 10, 14, 0.9));
+  border-color: rgba(251, 146, 60, 0.2);
+}
+.landing__vibe-card--sunset:hover { border-color: rgba(251, 146, 60, 0.5); box-shadow: 0 0 30px rgba(251, 146, 60, 0.15); }
+
+.landing__vibe-card--forest {
+  background: linear-gradient(145deg, rgba(30, 59, 39, 0.6), rgba(10, 26, 16, 0.9));
+  border-color: rgba(52, 211, 153, 0.2);
+}
+.landing__vibe-card--forest:hover { border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 0 30px rgba(52, 211, 153, 0.15); }
+
+.landing__vibe-card--neon {
+  background: linear-gradient(145deg, rgba(26, 26, 46, 0.6), rgba(10, 10, 20, 0.9));
+  border-color: rgba(6, 182, 212, 0.2);
+}
+.landing__vibe-card--neon:hover { border-color: rgba(6, 182, 212, 0.5); box-shadow: 0 0 30px rgba(6, 182, 212, 0.15); }
+
+.landing__vibe-card--ocean {
+  background: linear-gradient(145deg, rgba(22, 58, 80, 0.6), rgba(10, 20, 26, 0.9));
+  border-color: rgba(56, 189, 248, 0.2);
+}
+.landing__vibe-card--ocean:hover { border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 0 30px rgba(56, 189, 248, 0.15); }
+
+.landing__vibe-card--cozy {
+  background: linear-gradient(145deg, rgba(59, 46, 30, 0.6), rgba(26, 20, 10, 0.9));
+  border-color: rgba(245, 158, 11, 0.2);
+}
+.landing__vibe-card--cozy:hover { border-color: rgba(245, 158, 11, 0.5); box-shadow: 0 0 30px rgba(245, 158, 11, 0.15); }
+
+.landing__vibe-emoji {
+  font-size: 2rem;
+  margin-bottom: var(--space-3);
+  display: block;
+}
+
+.landing__vibe-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+/* ─── Footer ─────────────────────────────────────────────── */
+.landing__footer {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.landing__footer-text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .landing__nav {
+    padding: var(--space-4);
+  }
+
+  .landing__hero {
+    padding: var(--space-10) var(--space-4);
+  }
+
+  .landing__cta {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .landing__features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing__vibes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
